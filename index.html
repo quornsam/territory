@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Territory Balls v6</title>
+<style>
+:root{--bg:#eef0f3;--panel:#fff;--panel2:#f6f7f8;--text:#1d1f23;--muted:#68707a;--border:#d5d9de;--accent:#17191d;--accentText:#fff;--warning:#fff5cf;--warningBorder:#e4c963;--shadow:0 10px 30px rgba(0,0,0,.16)}
+body.dark{--bg:#111317;--panel:#1b1f24;--panel2:#252a31;--text:#f4f5f7;--muted:#aeb5bf;--border:#39414b;--accent:#f1f3f5;--accentText:#121417;--warning:#332e1c;--warningBorder:#7c6d34;--shadow:0 12px 32px rgba(0,0,0,.42)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font:14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:1500px;margin:0 auto;padding:12px}.notice{display:none;margin-bottom:10px;padding:9px 11px;background:var(--warning);border:1px solid var(--warningBorder);border-radius:9px;font-size:13px}.workspace{position:relative;height:780px;min-height:560px;overflow:hidden;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.workspace.fullscreen-shell,.workspace:fullscreen{width:100%;height:100%;border-radius:0}.stage{position:absolute;inset:0;overflow:hidden;background:var(--panel)}.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.floating-window{position:absolute;z-index:4;background:color-mix(in srgb,var(--panel) 96%,transparent);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(8px);min-width:260px}.controls-window{width:min(370px,calc(100% - 28px));max-height:calc(100% - 28px)}.graph-window{width:min(500px,calc(100% - 28px))}.window-handle{height:42px;display:flex;align-items:center;gap:8px;padding:0 9px 0 12px;background:var(--panel2);border-bottom:1px solid var(--border);cursor:move;touch-action:none;user-select:none}.window-title{font-weight:800;flex:1}.window-handle button{width:32px;height:32px;min-height:32px;padding:0;border-radius:7px}.window-body{padding:10px}.controls-window .window-body{overflow:auto;max-height:calc(780px - 70px)}.section{padding:10px 0;border-top:1px solid var(--border)}.section:first-child{border-top:0;padding-top:0}.section-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);margin-bottom:8px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field{min-width:0}.field>label,.label{display:block;font-size:12px;font-weight:750;margin-bottom:4px}.input-wrap{display:flex;align-items:stretch;min-width:0}.unit{display:flex;align-items:center;padding:0 8px;border:1px solid var(--border);border-left:0;border-radius:0 8px 8px 0;background:var(--panel2);color:var(--muted);font-size:11px;white-space:nowrap}input[type=number],input[type=color]{min-width:0;max-width:100%;height:38px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}input[type=number]{width:100%;padding:6px 8px}input.with-unit{border-radius:8px 0 0 8px}input[type=color]{width:42px;padding:3px;cursor:pointer}input[type=range]{width:100%;accent-color:var(--accent)}button{min-height:38px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}button:hover{background:var(--panel2)}button.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent)}button.square{width:38px;padding:0;font-size:18px;flex:0 0 38px}.block-input input{border-radius:0;border-left:0;border-right:0}.button-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.button-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.tiny-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tiny-row button{min-width:38px}.toggle-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.toggle{display:flex;gap:7px;align-items:flex-start;font-size:12px;padding:3px 0}.toggle input{margin-top:2px}.status,.help{font-size:11px;color:var(--muted);margin-top:6px}.speed-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.speed-value{min-width:40px;text-align:right;font-weight:800}.ball-row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px;padding:7px 0;border-top:1px solid var(--border)}.ball-row:first-child{border-top:0}.ball-row.eliminated{opacity:.48}.ball-row .name{font-size:12px;font-weight:800;margin-bottom:4px}.dead-tag{font-size:9px;font-weight:800;letter-spacing:.04em;border:1px solid var(--border);border-radius:99px;padding:1px 4px;margin-left:3px}.sound-tag{font-size:10px;color:var(--muted)}.score{margin:6px 0}.score-head{display:flex;justify-content:space-between;gap:7px;font-size:12px}.track{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:3px}.fill{height:100%;border-radius:99px}.dot{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:5px;border:1px solid rgba(127,127,127,.25)}.history-wrap{height:245px;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--panel2)}#historyGraph{display:block;width:100%;height:100%}.history-note{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:11px}.drag-hint{position:absolute;right:12px;bottom:10px;z-index:2;padding:5px 8px;border-radius:7px;background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--muted);font-size:11px;pointer-events:none}
+@media(max-width:700px){.app{padding:8px}.workspace{height:900px}.floating-window{position:absolute}.controls-window{width:min(340px,calc(100% - 16px));max-height:calc(100% - 16px)}.graph-window{width:min(420px,calc(100% - 16px))}.controls-window .window-body{max-height:760px}.fields{grid-template-columns:1fr 1fr}.button-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toggle-grid{grid-template-columns:1fr}.history-wrap{height:210px}.drag-hint{display:none}}
+
+/* v6 floating workspace */
+.floating-window{resize:both;overflow:hidden;min-width:245px;min-height:120px;max-width:calc(100% - 8px);max-height:calc(100% - 8px)}
+.controls-window{width:350px;height:525px;max-height:none}
+.graph-window{width:520px;height:430px}
+.balls-window{width:330px;height:410px}
+.floating-window .window-body{height:calc(100% - 42px);overflow:auto;max-height:none!important;padding:10px}
+.graph-window .window-body{display:flex;flex-direction:column;gap:8px}
+.graph-window .territory-panel{flex:0 0 auto}
+.graph-window .history-wrap{flex:1 1 210px;height:auto;min-height:160px}
+.balls-window .window-body{padding-top:5px}
+.floating-window.collapsed{height:42px!important;min-height:42px;resize:none}
+.floating-window.collapsed .window-body{display:none}
+.window-tools{display:flex;gap:5px;align-items:center}
+.window-tools button{width:32px;height:32px;min-height:32px;padding:0}
+.ball-row{grid-template-columns:42px minmax(0,1fr);gap:8px}
+.ball-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.ball-settings .label{margin-bottom:3px}
+.arrange-note{font-size:11px;color:var(--muted);margin-top:7px}
+.resize-hint{font-size:10px;color:var(--muted);margin-top:5px}
+@media(max-width:700px){.controls-window{width:min(330px,calc(100% - 16px));height:500px}.graph-window{width:min(430px,calc(100% - 16px));height:390px}.balls-window{width:min(315px,calc(100% - 16px));height:390px}}
+
+</style>
+</head>
+<body>
+<div class="app" id="territory-app">
+  <div id="notice" class="notice" aria-live="polite"></div>
+  <div id="workspace" class="workspace">
+    <div class="stage" id="stage"><canvas id="world" aria-label="Animated territory simulation"></canvas></div>
+    <div class="drag-hint">Drag the window headers to reposition them</div>
+
+    <section id="controlWindow" class="floating-window controls-window" aria-label="Simulation controls">
+      <div class="window-handle"><span class="window-title">Simulation</span><div class="window-tools"><button class="collapse-window" type="button" aria-label="Collapse window">−</button></div></div>
+      <div class="window-body">
+        <div class="section">
+          <div class="section-title">Shape</div>
+          <div class="fields">
+            <div class="field"><label for="sides">Sides</label><input id="sides" type="number" min="3" max="20" step="1" value="5"></div>
+            <div class="field"><label for="sideLength">Side length</label><div class="input-wrap"><input id="sideLength" class="with-unit" type="number" min="80" max="3000" step="10" value="420"><span class="unit">px</span></div></div>
+            <div class="field"><span class="label">Territory block</span><div class="input-wrap block-input"><button id="blockDown" class="square" type="button">−</button><input id="blockSize" type="number" min="3" max="120" step="1" value="18"><button id="blockUp" class="square" type="button">+</button></div></div>
+            <div class="field"><label for="ballCount">Balls</label><input id="ballCount" type="number" min="2" max="10" step="1" value="3"></div>
+          </div>
+          <div class="button-grid two" style="margin-top:8px"><button id="rebuild" class="primary" type="button">Rebuild</button><button id="resetTerritory" type="button">Reset game</button></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Playback & view</div>
+          <div class="button-grid"><button id="play" class="primary" type="button">Pause</button><button id="directions" type="button">Random direction</button><button id="fit" type="button">Fit shape</button><button id="fullscreen" type="button">Full screen</button><button id="zoomOut" type="button">− Zoom</button><button id="zoomIn" type="button">+ Zoom</button></div>
+          <div class="tiny-row" style="margin-top:6px"><button id="zoom100" type="button">100%</button><span class="help">Pan</span><button id="panLeft" type="button">←</button><button id="panUp" type="button">↑</button><button id="panDown" type="button">↓</button><button id="panRight" type="button">→</button></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Time</div>
+          <div class="speed-row"><input id="timeSpeed" type="range" min="1" max="20" step="0.5" value="1" aria-label="Simulation speed"><span id="timeSpeedValue" class="speed-value">1×</span></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Display, rules & sound</div>
+          <div class="toggle-grid">
+            <label class="toggle"><input id="gridToggle" type="checkbox" checked><span>Show grid</span></label>
+            <label class="toggle"><input id="darkToggle" type="checkbox"><span>Dark mode</span></label>
+            <label class="toggle"><input id="greyToggle" type="checkbox"><span>Grey scale</span></label>
+            <label class="toggle"><input id="soundToggle" type="checkbox" checked><span>Territory sounds</span></label>
+          </div>
+          <label class="toggle"><input id="bounceTerritory" type="checkbox" checked><span><strong>Bounce off enemy territory</strong> after claiming the block</span></label>
+          <div class="status">A colour is eliminated below 10% territory. Its ball disappears; its remaining territory can still be captured.</div>
+          <div id="audioStatus" class="status">Sound activates after your first click or key press.</div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Windows</div>
+          <div class="button-grid two"><button id="autoArrange" class="primary" type="button">Auto arrange</button><button id="resetWindows" type="button">Reset panels</button></div>
+          <div class="arrange-note">Auto arrange uses the polygon's current on-screen position and shape, so it tries to keep the panels away from the visible map.</div>
+          <div class="resize-hint">Drag a panel by its header. Resize it from its lower-right corner.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="graphWindow" class="floating-window graph-window" aria-label="Territory and history">
+      <div class="window-handle"><span class="window-title">Territory</span><div class="window-tools"><button class="collapse-window" type="button" aria-label="Collapse window">−</button></div></div>
+      <div class="window-body">
+        <div class="territory-panel"><div id="scores"></div></div>
+        <div class="history-wrap"><canvas id="historyGraph" aria-label="Stacked area graph of territory percentages over the complete run"></canvas></div>
+        <div class="history-note"><span id="historyTime">Full run: 0 → 0s</span><span id="historySamples">0 samples retained</span></div>
+        <div class="help">Current territory and the complete timeline are kept together here.</div>
+      </div>
+    </section>
+
+    <section id="ballsWindow" class="floating-window balls-window" aria-label="Ball settings">
+      <div class="window-handle"><span class="window-title">Balls</span><div class="window-tools"><button class="collapse-window" type="button" aria-label="Collapse window">−</button></div></div>
+      <div class="window-body"><div id="ballControls"></div></div>
+    </section>
+  </div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('territory-app');
+if(!root||root.dataset.ready)return;root.dataset.ready='1';
+const $=id=>root.querySelector('#'+id),canvas=$('world'),ctx=canvas.getContext('2d'),stage=$('stage'),workspace=$('workspace'),graph=$('historyGraph'),gctx=graph.getContext('2d');
+const defaultPalette=['#e85a4f','#397bd6','#e0ad32','#4aa269','#9468d5','#d869a0','#3ba1a1','#d98042','#7b69cc','#b7693f'];
+let colours=defaultPalette.slice();
+let sides=5,sideLength=420,requestedBlock=18,blockSize=18,vertices=[],edges=[],cells=[],cellMap=new Map(),balls=[],seedCells=[],initialOwners=[],bounds={},territoryArea=[],totalArea=1,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),view={zoom:1,panX:0,panY:0},drag=null,lastScore=0;
+let audioCtx=null,audioUnlocked=false,lastSoundAt=[];
+let simTime=0,history=[],historyAccumulator=0,timeScale=1;
+const clamp=(v,min,max,f)=>{v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):f};
+
+function polygon(n,s){
+  const R=s/(2*Math.sin(Math.PI/n)),a0=Math.PI/2-Math.PI/n,p=[];
+  for(let i=0;i<n;i++){const a=a0+i*Math.PI*2/n;p.push({x:Math.cos(a)*R,y:Math.sin(a)*R})}
+  return p;
+}
+function makeEdges(){edges=[];for(let i=0;i<vertices.length;i++){const a=vertices[i],b=vertices[(i+1)%vertices.length],dx=b.x-a.x,dy=b.y-a.y;let nx=dy,ny=-dx,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;if((-mx)*nx+(-my)*ny<0){nx=-nx;ny=-ny}const l=Math.hypot(nx,ny)||1;edges.push({a,b,nx:nx/l,ny:ny/l})}}
+function inside(x,y,margin=0){for(const e of edges)if((x-e.a.x)*e.nx+(y-e.a.y)*e.ny<margin)return false;return true}
+function calcBounds(){const xs=vertices.map(p=>p.x),ys=vertices.map(p=>p.y);bounds={minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)};bounds.width=bounds.maxX-bounds.minX;bounds.height=bounds.maxY-bounds.minY}
+function polygonArea(poly=vertices){let a=0;for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];a+=p.x*q.y-q.x*p.y}return Math.abs(a)/2}
+function randDir(speed){const a=Math.random()*Math.PI*2;return{vx:Math.cos(a)*speed,vy:Math.sin(a)*speed}}
+function lineDistance(p,e){return (p.x-e.a.x)*e.nx+(p.y-e.a.y)*e.ny}
+function segmentLineIntersection(a,b,e){const da=lineDistance(a,e),db=lineDistance(b,e),den=da-db,t=Math.abs(den)<1e-12?0:da/den;return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}
+function clippedCellArea(cx,cy,size){
+  const h=size/2;let poly=[{x:cx-h,y:cy-h},{x:cx+h,y:cy-h},{x:cx+h,y:cy+h},{x:cx-h,y:cy+h}];
+  for(const e of edges){if(!poly.length)return 0;const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ia=lineDistance(a,e)>=-1e-9,ib=lineDistance(b,e)>=-1e-9;if(ia&&ib)out.push(b);else if(ia&&!ib)out.push(segmentLineIntersection(a,b,e));else if(!ia&&ib){out.push(segmentLineIntersection(a,b,e));out.push(b)}}poly=out}
+  return poly.length>=3?polygonArea(poly):0;
+}
+function assignEqualTerritories(n){
+  const sorted=cells.map((c,index)=>({index,a:Math.atan2(c.y,c.x),r:c.x*c.x+c.y*c.y})).sort((a,b)=>a.a-b.a||a.r-b.r);
+  const target=totalArea/n;seedCells=[];let owner=0,ownerArea=0;
+  for(let k=0;k<sorted.length;k++){
+    const c=cells[sorted[k].index];
+    if(owner<n-1&&ownerArea>0){const before=Math.abs(target-ownerArea),after=Math.abs(target-(ownerArea+c.area));if(after>before){owner++;ownerArea=0}}
+    c.owner=owner;ownerArea+=c.area;
+  }
+  territoryArea=new Array(n).fill(0);
+  for(const c of cells)territoryArea[c.owner]+=c.area;
+  for(let o=0;o<n;o++){
+    const group=[];let sx=0,sy=0,wa=0;
+    for(let i=0;i<cells.length;i++)if(cells[i].owner===o){const c=cells[i];group.push(i);sx+=c.x*c.area;sy+=c.y*c.area;wa+=c.area}
+    const cx=wa?sx/wa:0,cy=wa?sy/wa:0;let best=group[0]??0,bestD=Infinity;
+    for(const idx of group){const c=cells[idx],d=(c.x-cx)**2+(c.y-cy)**2;if(d<bestD&&inside(c.x,c.y,1)){bestD=d;best=idx}}
+    seedCells.push(best);
+  }
+  initialOwners=cells.map(c=>c.owner);
+}
+function buildCells(n){
+  blockSize=Math.max(requestedBlock,Math.sqrt(polygonArea()/24000));blockSize=Math.ceil(blockSize*2)/2;cells=[];cellMap=new Map();
+  let ix=0;for(let x=bounds.minX+blockSize/2;x<=bounds.maxX+blockSize/2;x+=blockSize,ix++){
+    let iy=0;for(let y=bounds.minY+blockSize/2;y<=bounds.maxY+blockSize/2;y+=blockSize,iy++){
+      const a=clippedCellArea(x,y,blockSize);if(a>0.01){const c={x,y,ix,iy,owner:0,area:a};cellMap.set(ix+','+iy,cells.length);cells.push(c)}
+    }
+  }
+  if(cells.length<n)return false;totalArea=cells.reduce((s,c)=>s+c.area,0)||1;assignEqualTerritories(n);return true;
+}
+function buildBalls(n,speeds=[],sizes=[]){balls=[];const defaultR=Math.max(5,Math.min(13,blockSize*.34));for(let i=0;i<n;i++){const speed=clamp(speeds[i]??(90+i*18),10,800,100),radius=clamp(sizes[i]??defaultR,3,50,defaultR),d=randDir(speed),s=cells[seedCells[i]];balls.push({x:s.x,y:s.y,vx:d.vx,vy:d.vy,speed,radius,alive:true})}}
+function currentPercents(){return territoryArea.map(a=>a/totalArea*100)}
+function resetHistory(){simTime=0;historyAccumulator=0;history=[];recordHistory(true)}
+function recordHistory(force=false){
+  const sample={t:simTime,p:currentPercents()};
+  if(force||!history.length||simTime-history[history.length-1].t>=.45){history.push(sample);drawGraph()}
+}
+function resetGame(){
+  cells.forEach((c,i)=>c.owner=initialOwners[i]);territoryArea=new Array(balls.length).fill(0);for(const c of cells)territoryArea[c.owner]+=c.area;
+  balls.forEach((b,i)=>{const s=cells[seedCells[i]],d=randDir(b.speed);b.x=s.x;b.y=s.y;b.vx=d.vx;b.vy=d.vy;b.alive=true});
+  resetHistory();renderBallControls();updateScores(true);draw();
+}
+function rebuild(keep=true){
+  const oldSpeeds=keep?balls.map(b=>b.speed):[],oldSizes=keep?balls.map(b=>b.radius):[];sides=Math.round(clamp($('sides').value,3,20,5));sideLength=clamp($('sideLength').value,80,3000,420);requestedBlock=clamp($('blockSize').value,3,120,18);const n=Math.round(clamp($('ballCount').value,2,10,3));
+  $('sides').value=sides;$('sideLength').value=sideLength;$('blockSize').value=requestedBlock;$('ballCount').value=n;while(colours.length<n)colours.push(defaultPalette[colours.length%defaultPalette.length]);
+  vertices=polygon(sides,sideLength);makeEdges();calcBounds();if(!buildCells(n))return;buildBalls(n,oldSpeeds,oldSizes);resetHistory();renderBallControls();updateScores(true);view={zoom:1,panX:0,panY:0};updateNotice();draw();
+}
+function renderColour(i){if(!$('greyToggle').checked)return colours[i];const hex=colours[i].replace('#',''),r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16),y=Math.round(.2126*r+.7152*g+.0722*b),v=Math.max(38,Math.min(220,y));return `rgb(${v},${v},${v})`}
+function renderBallControls(){
+  const host=$('ballControls');host.innerHTML='';balls.forEach((b,i)=>{const row=document.createElement('div');row.className='ball-row'+(b.alive?'':' eliminated');row.innerHTML='<input class="colour" type="color" aria-label="Ball '+(i+1)+' colour" value="'+colours[i]+'"><div><div class="name">Ball '+(i+1)+(b.alive?'':' <span class="dead-tag">OUT</span>')+' <span class="sound-tag">sound '+(i+1)+'</span></div><div class="ball-settings"><div><span class="label">Speed</span><div class="input-wrap"><input class="speed with-unit" type="number" min="10" max="800" step="5" value="'+Math.round(b.speed)+'" '+(b.alive?'':'disabled')+'><span class="unit">px/s</span></div></div><div><span class="label">Size</span><div class="input-wrap"><input class="size with-unit" type="number" min="3" max="50" step="1" value="'+Math.round(b.radius)+'" '+(b.alive?'':'disabled')+'><span class="unit">px</span></div></div></div></div>';
+    const colour=row.querySelector('.colour'),speed=row.querySelector('.speed'),size=row.querySelector('.size');colour.addEventListener('input',e=>{colours[i]=e.target.value;updateScores(true);drawGraph();draw()});speed.addEventListener('change',e=>{const next=clamp(e.target.value,10,800,b.speed),m=Math.hypot(b.vx,b.vy)||1;e.target.value=Math.round(next);b.speed=next;b.vx=b.vx/m*next;b.vy=b.vy/m*next});size.addEventListener('change',e=>{const next=clamp(e.target.value,3,50,b.radius);e.target.value=Math.round(next);b.radius=next;wallBounce(b);draw()});host.appendChild(row)
+  })
+}
+function updateScores(force=false){
+  const now=performance.now();if(!force&&now-lastScore<120)return;lastScore=now;const p=currentPercents(),host=$('scores');host.innerHTML='';p.forEach((pct,i)=>{const row=document.createElement('div'),col=renderColour(i);row.className='score';row.innerHTML='<div class="score-head"><span><span class="dot" style="background:'+col+'"></span>Ball '+(i+1)+(balls[i]&&!balls[i].alive?' <span class="dead-tag">OUT</span>':'')+'</span><span>'+pct.toFixed(1)+'%</span></div><div class="track"><div class="fill" style="width:'+pct+'%;background:'+col+'"></div></div>';host.appendChild(row)});drawGraph()
+}
+function eliminate(i){if(!balls[i]||!balls[i].alive)return;balls[i].alive=false;renderBallControls();updateScores(true)}
+function checkElimination(i){if(!balls[i]||!balls[i].alive)return;const pct=territoryArea[i]/totalArea*100;if(pct<10-1e-7)eliminate(i)}
+function cellAt(x,y){const ix=Math.floor((x-bounds.minX)/blockSize),iy=Math.floor((y-bounds.minY)/blockSize),idx=cellMap.get(ix+','+iy);return idx===undefined?null:cells[idx]}
+function unlockAudio(){if(audioUnlocked)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();audioUnlocked=true;$('audioStatus').textContent='Sound ready.'}catch(e){$('audioStatus').textContent='Audio is not supported in this browser.'}}
+function playCaptureSound(i){if(!$('soundToggle').checked||!audioUnlocked||!audioCtx)return;const now=audioCtx.currentTime,lastAt=lastSoundAt[i]||0;if(now-lastAt<.035)return;lastSoundAt[i]=now;const freqs=[220,277,330,392,466,554,659,784,880,988],waves=['sine','triangle','square','sawtooth'];const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=waves[i%waves.length];o.frequency.setValueAtTime(freqs[i%freqs.length],now);o.frequency.exponentialRampToValueAtTime(freqs[i%freqs.length]*1.12,now+.055);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.035,now+.006);g.gain.exponentialRampToValueAtTime(.0001,now+.075);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.08)}
+function bounceFromCell(b,cell,px,py){const left=cell.x-blockSize/2,right=cell.x+blockSize/2,top=cell.y-blockSize/2,bottom=cell.y+blockSize/2,crossedX=(px<left&&b.x>=left)||(px>right&&b.x<=right),crossedY=(py<top&&b.y>=top)||(py>bottom&&b.y<=bottom);if(crossedX&&!crossedY)b.vx*=-1;else if(crossedY&&!crossedX)b.vy*=-1;else if(Math.abs(b.x-cell.x)>Math.abs(b.y-cell.y))b.vx*=-1;else b.vy*=-1;b.x=px;b.y=py}
+function wallBounce(b){for(let pass=0;pass<2;pass++)for(const e of edges){const d=(b.x-e.a.x)*e.nx+(b.y-e.a.y)*e.ny;if(d<b.radius){b.x+=(b.radius-d)*e.nx;b.y+=(b.radius-d)*e.ny;const vn=b.vx*e.nx+b.vy*e.ny;if(vn<0){b.vx-=2*vn*e.nx;b.vy-=2*vn*e.ny}}}}
+function renorm(b){const m=Math.hypot(b.vx,b.vy)||1;b.vx=b.vx/m*b.speed;b.vy=b.vy/m*b.speed}
+function ballCollisions(){for(let i=0;i<balls.length;i++){if(!balls[i].alive)continue;for(let j=i+1;j<balls.length;j++){if(!balls[j].alive)continue;const a=balls[i],b=balls[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.radius+b.radius;if(d>0&&d<min){const nx=dx/d,ny=dy/d,o=(min-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel<0){const av=a.vx*nx+a.vy*ny,bv=b.vx*nx+b.vy*ny;a.vx+=(bv-av)*nx;a.vy+=(bv-av)*ny;b.vx+=(av-bv)*nx;b.vy+=(av-bv)*ny;renorm(a);renorm(b)}}}}}
+function physicsStep(dt){
+  const active=balls.filter(b=>b.alive),maxSpeed=Math.max(...active.map(b=>b.speed),1),substeps=Math.max(1,Math.ceil(dt*maxSpeed/Math.max(4,blockSize*.45))),sd=dt/substeps;
+  for(let s=0;s<substeps;s++){
+    for(let i=0;i<balls.length;i++){
+      const b=balls[i];if(!b.alive)continue;const px=b.x,py=b.y;b.x+=b.vx*sd;b.y+=b.vy*sd;wallBounce(b);const c=cellAt(b.x,b.y);
+      if(c&&c.owner!==i){const old=c.owner;c.owner=i;territoryArea[old]-=c.area;territoryArea[i]+=c.area;playCaptureSound(i);checkElimination(old);if($('bounceTerritory').checked)bounceFromCell(b,c,px,py)}
+    }
+    ballCollisions();
+  }
+}
+function advance(realDt){
+  let remaining=Math.min(realDt,.08)*timeScale;
+  while(remaining>0){const chunk=Math.min(.03,remaining);physicsStep(chunk);simTime+=chunk;historyAccumulator+=chunk;remaining-=chunk;if(historyAccumulator>=.5){historyAccumulator%=.5;recordHistory(false)}}
+  updateScores(false)
+}
+function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(280,Math.floor(r.width)),h=Math.max(260,Math.floor(r.height));if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)){canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas._w=w;canvas._h=h;canvas._dpr=dpr}}
+function draw(){
+  resize();const dpr=canvas._dpr||1,w=canvas._w,h=canvas._h;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2+view.panX,h/2+view.panY);ctx.scale(view.zoom,view.zoom);
+  ctx.save();ctx.beginPath();vertices.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.clip();ctx.globalAlpha=1;
+  const extra=$('gridToggle').checked?0:.75/Math.max(view.zoom,.05);
+  for(const c of cells){ctx.fillStyle=renderColour(c.owner);ctx.fillRect(c.x-blockSize/2-extra,c.y-blockSize/2-extra,blockSize+extra*2,blockSize+extra*2)}
+  if($('gridToggle').checked){ctx.globalAlpha=$('greyToggle').checked?.22:.15;ctx.strokeStyle=$('darkToggle').checked?'#fff':'#000';ctx.lineWidth=Math.max(.55,1/view.zoom);for(const c of cells)ctx.strokeRect(c.x-blockSize/2,c.y-blockSize/2,blockSize,blockSize)}ctx.restore();
+  ctx.globalAlpha=1;ctx.beginPath();vertices.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.strokeStyle=$('darkToggle').checked?'#f1f1f1':'#222';ctx.lineWidth=5/view.zoom;ctx.lineJoin='round';ctx.stroke();
+  balls.forEach((b,i)=>{if(!b.alive)return;ctx.beginPath();ctx.arc(b.x,b.y,b.radius,0,Math.PI*2);ctx.fillStyle=renderColour(i);ctx.fill();ctx.strokeStyle=$('darkToggle').checked?'rgba(0,0,0,.85)':'rgba(255,255,255,.92)';ctx.lineWidth=2/view.zoom;ctx.stroke();ctx.fillStyle=$('darkToggle').checked?'#fff':'#111';ctx.font=Math.max(8,b.radius*.9)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),b.x,b.y+.4)});ctx.restore()
+}
+function resizeGraph(){
+  const r=graph.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(300,Math.floor(r.width)),h=Math.max(220,Math.floor(r.height));
+  if(graph.width!==Math.floor(w*dpr)||graph.height!==Math.floor(h*dpr)){graph.width=Math.floor(w*dpr);graph.height=Math.floor(h*dpr);graph._w=w;graph._h=h;graph._dpr=dpr}
+}
+function graphDataForWidth(data,w){
+  const maxPoints=Math.max(300,Math.floor(w*2));
+  if(data.length<=maxPoints)return data;
+  const out=[data[0]],stride=Math.ceil((data.length-2)/(maxPoints-2));
+  for(let i=1;i<data.length-1;i+=stride)out.push(data[i]);
+  out.push(data[data.length-1]);return out;
+}
+function formatSimTime(t){
+  if(t<60)return t.toFixed(t<10?1:0)+'s';
+  if(t<3600)return (t/60).toFixed(t<600?1:0)+'m';
+  return (t/3600).toFixed(1)+'h';
+}
+function drawGraph(){
+  resizeGraph();const dpr=graph._dpr||1,w=graph._w,h=graph._h,pad={l:34,r:10,t:10,b:24};
+  gctx.setTransform(dpr,0,0,dpr,0,0);gctx.clearRect(0,0,w,h);
+  const text=getComputedStyle(document.body).getPropertyValue('--muted').trim()||'#777',gridc=getComputedStyle(document.body).getPropertyValue('--border').trim()||'#ccc';
+  gctx.font='10px system-ui,sans-serif';gctx.textBaseline='middle';gctx.fillStyle=text;gctx.strokeStyle=gridc;gctx.lineWidth=1;
+  for(const pct of [0,25,50,75,100]){const y=pad.t+(100-pct)/100*(h-pad.t-pad.b);gctx.globalAlpha=pct===0||pct===100?.8:.45;gctx.beginPath();gctx.moveTo(pad.l,y);gctx.lineTo(w-pad.r,y);gctx.stroke();gctx.globalAlpha=1;gctx.textAlign='right';gctx.fillText(String(pct),pad.l-5,y)}
+  let all=history.length?history:[{t:0,p:currentPercents()}];if(all.length===1)all=[all[0],{t:Math.max(.001,simTime),p:all[0].p.slice()}];
+  const data=graphDataForWidth(all,w),n=data[0].p.length,t0=0,t1=Math.max(.001,all[all.length-1].t),gw=w-pad.l-pad.r,gh=h-pad.t-pad.b,x=t=>pad.l+(t-t0)/(t1-t0)*gw,y=p=>pad.t+(100-p)/100*gh;
+  for(let i=0;i<n;i++){
+    gctx.beginPath();for(let j=0;j<data.length;j++){let upper=0;for(let k=0;k<=i;k++)upper+=data[j].p[k]||0;const xx=x(data[j].t),yy=y(upper);j?gctx.lineTo(xx,yy):gctx.moveTo(xx,yy)}
+    for(let j=data.length-1;j>=0;j--){let lower=0;for(let k=0;k<i;k++)lower+=data[j].p[k]||0;gctx.lineTo(x(data[j].t),y(lower))}gctx.closePath();gctx.globalAlpha=.82;gctx.fillStyle=renderColour(i);gctx.fill();gctx.globalAlpha=1;
+    gctx.beginPath();for(let j=0;j<data.length;j++){let upper=0;for(let k=0;k<=i;k++)upper+=data[j].p[k]||0;const xx=x(data[j].t),yy=y(upper);j?gctx.lineTo(xx,yy):gctx.moveTo(xx,yy)}gctx.strokeStyle=renderColour(i);gctx.lineWidth=1.2;gctx.stroke();
+  }
+  gctx.fillStyle=text;gctx.textBaseline='alphabetic';gctx.textAlign='left';gctx.fillText('0',pad.l,h-5);gctx.textAlign='center';gctx.fillText(formatSimTime(t1/2),pad.l+gw/2,h-5);gctx.textAlign='right';gctx.fillText(formatSimTime(t1),w-pad.r,h-5);
+  $('historyTime').textContent='Full run: 0 → '+formatSimTime(simTime);$('historySamples').textContent=history.length.toLocaleString()+' samples retained';
+}
+function animate(now){const dt=(now-last)/1000;last=now;if(running)advance(dt);draw();requestAnimationFrame(animate)}
+function fit(){resize();view.zoom=Math.max(.025,Math.min(5,(canvas._w-44)/bounds.width,(canvas._h-44)/bounds.height));view.panX=0;view.panY=0;updateNotice();draw()}
+function updateNotice(){resize();const too=bounds.width>canvas._w||bounds.height>canvas._h,coarse=blockSize>requestedBlock+.01;if(!too&&!coarse){$('notice').style.display='none';return}let t='';if(too)t+='Shape is about '+Math.round(bounds.width)+' × '+Math.round(bounds.height)+' px, larger than the viewer. Use Fit to view, zoom or pan. ';if(coarse)t+='For performance, blocks are rendered at '+blockSize.toFixed(1)+' px rather than '+requestedBlock+' px.';$('notice').textContent=t.trim();$('notice').style.display='block'}
+function zoom(f){resize();view.zoom=Math.max(.025,Math.min(10,view.zoom*f));draw()}
+function changeBlock(delta){$('blockSize').value=clamp(Number($('blockSize').value)+delta,3,120,18);rebuild(true);fit()}
+async function toggleFullscreen(){try{if(!document.fullscreenElement){await workspace.requestFullscreen();workspace.classList.add('fullscreen-shell');$('fullscreen').textContent='Exit full screen'}else{await document.exitFullscreen()}}catch(e){$('notice').textContent='Full screen is not available in this browser.';$('notice').style.display='block'}}
+
+function resetWindowPositions(){
+  const controls=$('controlWindow'),graphWin=$('graphWindow'),ballsWin=$('ballsWindow'),gap=14,ww=workspace.clientWidth,wh=workspace.clientHeight;
+  const place=(win,left,top)=>{win.style.right='auto';win.style.bottom='auto';const p=constrainWindow(win,left,top);win.style.left=p.left+'px';win.style.top=p.top+'px'};
+  place(controls,gap,gap);
+  place(ballsWin,Math.max(gap,ww-ballsWin.offsetWidth-gap),gap);
+  place(graphWin,Math.max(gap,ww-graphWin.offsetWidth-gap),Math.max(gap,wh-graphWin.offsetHeight-gap));
+}
+function constrainWindow(win,left,top){
+  const maxL=Math.max(0,workspace.clientWidth-win.offsetWidth),maxT=Math.max(0,workspace.clientHeight-win.offsetHeight);
+  return{left:clamp(left,0,maxL,0),top:clamp(top,0,maxT,0)};
+}
+function screenPolygon(){
+  resize();const cx=canvas._w/2+view.panX,cy=canvas._h/2+view.panY;
+  return vertices.map(p=>({x:cx+p.x*view.zoom,y:cy+p.y*view.zoom}));
+}
+function polygonRectOverlapArea(poly,rect){
+  let out=poly.slice();
+  const clips=[
+    {inside:p=>p.x>=rect.l,inter:(a,b)=>{const t=(rect.l-a.x)/(b.x-a.x||1e-12);return{x:rect.l,y:a.y+(b.y-a.y)*t}}},
+    {inside:p=>p.x<=rect.r,inter:(a,b)=>{const t=(rect.r-a.x)/(b.x-a.x||1e-12);return{x:rect.r,y:a.y+(b.y-a.y)*t}}},
+    {inside:p=>p.y>=rect.t,inter:(a,b)=>{const t=(rect.t-a.y)/(b.y-a.y||1e-12);return{x:a.x+(b.x-a.x)*t,y:rect.t}}},
+    {inside:p=>p.y<=rect.b,inter:(a,b)=>{const t=(rect.b-a.y)/(b.y-a.y||1e-12);return{x:a.x+(b.x-a.x)*t,y:rect.b}}}
+  ];
+  for(const c of clips){if(!out.length)return 0;const input=out;out=[];for(let i=0;i<input.length;i++){const a=input[i],b=input[(i+1)%input.length],ia=c.inside(a),ib=c.inside(b);if(ia&&ib)out.push(b);else if(ia&&!ib)out.push(c.inter(a,b));else if(!ia&&ib){out.push(c.inter(a,b));out.push(b)}}}
+  if(out.length<3)return 0;let area=0;for(let i=0;i<out.length;i++){const a=out[i],b=out[(i+1)%out.length];area+=a.x*b.y-b.x*a.y}return Math.abs(area)/2;
+}
+function rectOverlap(a,b){const w=Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l)),h=Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));return w*h}
+function autoArrangeWindows(){
+  const wins=[$('graphWindow'),$('controlWindow'),$('ballsWindow')].filter(Boolean),poly=screenPolygon(),gap=12,ww=workspace.clientWidth,wh=workspace.clientHeight;
+  const xs=poly.map(p=>p.x),ys=poly.map(p=>p.y),pb={l:Math.min(...xs),r:Math.max(...xs),t:Math.min(...ys),b:Math.max(...ys)};
+  const placed=[];
+  const clampPos=(win,x,y)=>constrainWindow(win,x,y);
+  for(const win of wins){
+    const w=win.offsetWidth,h=win.offsetHeight,midX=(pb.l+pb.r)/2,midY=(pb.t+pb.b)/2;
+    const raw=[
+      [pb.l-w-gap,pb.t],[pb.l-w-gap,midY-h/2],[pb.l-w-gap,pb.b-h],
+      [pb.r+gap,pb.t],[pb.r+gap,midY-h/2],[pb.r+gap,pb.b-h],
+      [pb.l,pb.t-h-gap],[midX-w/2,pb.t-h-gap],[pb.r-w,pb.t-h-gap],
+      [pb.l,pb.b+gap],[midX-w/2,pb.b+gap],[pb.r-w,pb.b+gap],
+      [gap,gap],[ww-w-gap,gap],[gap,wh-h-gap],[ww-w-gap,wh-h-gap],
+      [gap,Math.max(gap,midY-h/2)],[ww-w-gap,Math.max(gap,midY-h/2)]
+    ];
+    let best=null,bestScore=Infinity;
+    for(let idx=0;idx<raw.length;idx++){
+      const p=clampPos(win,raw[idx][0],raw[idx][1]),r={l:p.left,t:p.top,r:p.left+w,b:p.top+h};
+      const mapOverlap=polygonRectOverlapArea(poly,r),panelOverlap=placed.reduce((s,q)=>s+rectOverlap(r,q),0);
+      const edgePenalty=(p.left<gap?gap-p.left:0)+(p.top<gap?gap-p.top:0)+(r.r>ww-gap?r.r-(ww-gap):0)+(r.b>wh-gap?r.b-(wh-gap):0);
+      const score=mapOverlap*20+panelOverlap*40+edgePenalty*100+idx*.01;
+      if(score<bestScore){bestScore=score;best={p,r}}
+    }
+    win.style.right='auto';win.style.bottom='auto';win.style.left=best.p.left+'px';win.style.top=best.p.top+'px';placed.push(best.r);
+  }
+  drawGraph();
+}
+function makeDraggable(win){
+  const handle=win.querySelector('.window-handle');if(!handle)return;let d=null;
+  win.addEventListener('pointerdown',()=>{root.querySelectorAll('.floating-window').forEach(x=>x.style.zIndex='4');win.style.zIndex='8'});
+  handle.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();const r=win.getBoundingClientRect(),wr=workspace.getBoundingClientRect();d={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top};handle.setPointerCapture(e.pointerId);win.style.right='auto';win.style.bottom='auto';win.style.left=(r.left-wr.left)+'px';win.style.top=(r.top-wr.top)+'px'});
+  handle.addEventListener('pointermove',e=>{if(!d||d.id!==e.pointerId)return;const wr=workspace.getBoundingClientRect(),p=constrainWindow(win,e.clientX-wr.left-d.dx,e.clientY-wr.top-d.dy);win.style.left=p.left+'px';win.style.top=p.top+'px'});
+  const stop=e=>{if(d&&(!e||e.pointerId===d.id))d=null};handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop);
+}
+function setupWindows(){
+  root.querySelectorAll('.floating-window').forEach(makeDraggable);
+  root.querySelectorAll('.collapse-window').forEach(btn=>btn.addEventListener('click',()=>{const win=btn.closest('.floating-window'),collapsing=!win.classList.contains('collapsed');if(collapsing){win.dataset.openHeight=win.style.height||getComputedStyle(win).height;win.classList.add('collapsed');btn.textContent='+';btn.setAttribute('aria-label','Expand window')}else{win.classList.remove('collapsed');if(win.dataset.openHeight)win.style.height=win.dataset.openHeight;btn.textContent='−';btn.setAttribute('aria-label','Collapse window')}setTimeout(()=>{const l=parseFloat(win.style.left)||0,t=parseFloat(win.style.top)||0,p=constrainWindow(win,l,t);win.style.left=p.left+'px';win.style.top=p.top+'px';drawGraph()},0)}));
+  $('resetWindows').addEventListener('click',resetWindowPositions);$('autoArrange').addEventListener('click',autoArrangeWindows);
+  setTimeout(autoArrangeWindows,0);
+}
+
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){workspace.classList.remove('fullscreen-shell');$('fullscreen').textContent='Full screen'}setTimeout(()=>{resize();fit();autoArrangeWindows()},60)});
+$('rebuild').addEventListener('click',()=>{unlockAudio();rebuild(true);fit();setTimeout(autoArrangeWindows,0)});
+$('play').addEventListener('click',()=>{unlockAudio();running=!running;$('play').textContent=running?'Pause':'Play';last=performance.now()});
+$('directions').addEventListener('click',()=>{unlockAudio();balls.forEach(b=>{if(!b.alive)return;const d=randDir(b.speed);b.vx=d.vx;b.vy=d.vy})});
+$('resetTerritory').addEventListener('click',()=>{unlockAudio();resetGame()});
+$('fit').addEventListener('click',fit);$('fullscreen').addEventListener('click',()=>{unlockAudio();toggleFullscreen()});$('zoomIn').addEventListener('click',()=>zoom(1.25));$('zoomOut').addEventListener('click',()=>zoom(.8));$('zoom100').addEventListener('click',()=>{view={zoom:1,panX:0,panY:0};draw()});$('panLeft').addEventListener('click',()=>{view.panX+=60;draw()});$('panRight').addEventListener('click',()=>{view.panX-=60;draw()});$('panUp').addEventListener('click',()=>{view.panY+=60;draw()});$('panDown').addEventListener('click',()=>{view.panY-=60;draw()});$('blockDown').addEventListener('click',()=>changeBlock(-1));$('blockUp').addEventListener('click',()=>changeBlock(1));
+$('timeSpeed').addEventListener('input',e=>{timeScale=clamp(e.target.value,1,20,1);$('timeSpeedValue').textContent=(Number.isInteger(timeScale)?timeScale:timeScale.toFixed(1))+'×'});
+$('gridToggle').addEventListener('change',draw);$('greyToggle').addEventListener('change',()=>{renderBallControls();updateScores(true);drawGraph();draw()});$('darkToggle').addEventListener('change',()=>{document.body.classList.toggle('dark',$('darkToggle').checked);drawGraph();draw()});$('soundToggle').addEventListener('change',()=>{if($('soundToggle').checked)unlockAudio()});
+root.addEventListener('pointerdown',unlockAudio,{once:true});root.addEventListener('keydown',unlockAudio,{once:true});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:.89)},{passive:false});canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drag={x:e.clientX,y:e.clientY,px:view.panX,py:view.panY};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'});canvas.addEventListener('pointermove',e=>{if(!drag)return;view.panX=drag.px+e.clientX-drag.x;view.panY=drag.py+e.clientY-drag.y;draw()});const end=()=>{drag=null;canvas.style.cursor='grab'};canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
+if(!document.fullscreenEnabled)$('fullscreen').disabled=true;
+new ResizeObserver(()=>{resize();updateNotice();draw();root.querySelectorAll('.floating-window').forEach(win=>{const l=parseFloat(win.style.left)||0,t=parseFloat(win.style.top)||0,p=constrainWindow(win,l,t);win.style.left=p.left+'px';win.style.top=p.top+'px'});drawGraph()}).observe(workspace);new ResizeObserver(drawGraph).observe(graph.parentElement);root.querySelectorAll('.floating-window').forEach(win=>new ResizeObserver(()=>{const l=parseFloat(win.style.left)||0,t=parseFloat(win.style.top)||0,p=constrainWindow(win,l,t);win.style.left=p.left+'px';win.style.top=p.top+'px';if(win=== $('graphWindow'))drawGraph()}).observe(win));
+setupWindows();rebuild(false);fit();if(!running)$('play').textContent='Play';requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
